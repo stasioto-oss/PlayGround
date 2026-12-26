@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Ride the ridgeline. A precision motorcycle trial through the afterglow.">
+  <title>Ridge Run — Motorcycle Trials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="world" aria-label="Isometric motorcycle trial game"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ridge Run home"><span class="brand-mark"><i></i><i></i><i></i></span><span>RIDGE<span class="brand-light">RUN</span></span></a>
+      <div class="stage-label"><span class="live-dot"></span><span>TRIAL 01</span><b>AFTERGLOW</b></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound"><span class="sound-icon">♪</span><span class="sound-label">SOUND OFF</span></button>
+    </header>
+    <section class="race-hud" aria-label="Ride statistics">
+      <div class="hud-card speed-card"><span class="eyebrow">SPEED</span><div class="speed-line"><strong id="speedValue">00</strong><span>KM/H</span></div><div class="speed-meter"><i id="speedMeter"></i></div></div>
+      <div class="hud-card timer-card"><span class="eyebrow">ELAPSED</span><strong id="timerValue">00:00.00</strong></div>
+      <div class="hud-card airtime-card"><span class="eyebrow">BEST AIR</span><strong id="airValue">0.0 <small>SEC</small></strong></div>
+    </section>
+    <section class="intro" id="introPanel">
+      <div class="intro-kicker"><span>01</span><i></i> THE HIGH COUNTRY</div>
+      <h1>THE<br><em>RIDGELINE</em></h1>
+      <p>One bike. One narrow line.<br>Ride the edge of the world.</p>
+      <button class="ride-button" id="startButton"><span class="button-play">▶</span><span>START RIDE</span><span class="button-arrow">↗</span></button>
+      <div class="intro-foot"><span>3 CHECKPOINTS</span><span class="foot-divider"></span><span>NO ROOM FOR ERROR</span></div>
+    </section>
+    <div class="checkpoint-toast" id="checkpointToast"><span class="toast-check">✓</span><span>CHECKPOINT<br><b>LOCKED IN</b></span></div>
+    <div class="crash-overlay" id="crashOverlay"><span class="crash-mark">!</span><b>WIPEOUT</b><span>Getting you back on the line…</span></div>
+    <section class="finish-panel" id="finishPanel" hidden>
+      <div class="finish-kicker">TRIAL COMPLETE</div><h2>YOU RODE<br><em>THE EDGE.</em></h2>
+      <div class="finish-stats"><span>TIME <b id="finishTime">00:00.00</b></span><span>BEST AIR <b id="finishAir">0.0 SEC</b></span></div>
+      <button class="ride-button replay-button" id="replayButton"><span class="button-play">↻</span><span>RIDE AGAIN</span><span class="button-arrow">↗</span></button>
+    </section>
+    <footer class="bottom-ui">
+      <div class="course-progress"><div class="progress-head"><span>RIDGELINE PASS</span><span id="progressText">00%</span></div><div class="progress-track"><i id="progressFill"></i><b id="checkpoint1"></b><b id="checkpoint2"></b><b id="checkpoint3"></b></div></div>
+      <div class="control-hint desktop-hint"><span class="keycap">W</span><span class="keycap">↑</span><small>THROTTLE</small><span class="keycap key-gap">S</span><span class="keycap">↓</span><small>BRAKE</small><span class="keycap key-gap">A</span><span class="keycap">D</span><small>LEAN</small></div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button class="touch-control brake-control" data-control="brake" aria-label="Brake">◀<small>BRAKE</small></button>
+        <button class="touch-control lean-control" data-control="lean" aria-label="Lean back">↶<small>LEAN</small></button>
+        <button class="touch-control throttle-control" data-control="throttle" aria-label="Accelerate">▲<small>GAS</small></button>
+      </div>
+      <div class="bottom-note"><span class="note-icon">✳</span> HOLD YOUR LINE <span class="note-separator">/</span> FIND YOUR FLOW</div>
+    </footer>
+    <div class="finish-line" id="finishLineLabel"><span>FINISH</span><i></i><i></i><i></i></div>
+  </main>
+  <script src="/game.js" defer></script>
+</body>
+</html>
